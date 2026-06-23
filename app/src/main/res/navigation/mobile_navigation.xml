@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@id/navigation_dashboard">
+
+    <fragment
+        android:id="@+id/navigation_dashboard"
+        android:name="com.sp.orderflow.fragment.DashboardFragment"
+        android:label="Dashboard"
+        tools:layout="@layout/fragment_dashboard">
+        <action
+            android:id="@+id/action_navigation_dashboard_to_orderDetailsFragment"
+            app:destination="@id/orderDetailsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_products"
+        android:name="com.sp.orderflow.fragment.ProductsFragment"
+        android:label="Products"
+        tools:layout="@layout/fragment_products">
+        <action
+            android:id="@+id/action_navigation_products_to_addProductFragment"
+            app:destination="@id/addProductFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_orders"
+        android:name="com.sp.orderflow.fragment.OrdersFragment"
+        android:label="Orders"
+        tools:layout="@layout/fragment_orders">
+        <action
+            android:id="@+id/action_navigation_orders_to_orderDetailsFragment"
+            app:destination="@id/orderDetailsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_customers"
+        android:name="com.sp.orderflow.fragment.CustomersFragment"
+        android:label="Customers"
+        tools:layout="@layout/fragment_customers">
+        <action
+            android:id="@+id/action_navigation_customers_to_supportFragment"
+            app:destination="@id/supportFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_settings"
+        android:name="com.sp.orderflow.fragment.SettingsFragment"
+        android:label="Settings"
+        tools:layout="@layout/fragment_settings">
+        <action
+            android:id="@+id/action_navigation_settings_to_supportFragment"
+            app:destination="@id/supportFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/addProductFragment"
+        android:name="com.sp.orderflow.fragment.AddProductFragment"
+        android:label="Add Product"
+        tools:layout="@layout/fragment_add_product" />
+
+    <fragment
+        android:id="@+id/orderDetailsFragment"
+        android:name="com.sp.orderflow.fragment.OrderDetailsFragment"
+        android:label="Order Details"
+        tools:layout="@layout/fragment_order_details">
+        <argument
+            android:name="orderId"
+            app:argType="string"
+            app:nullable="true" />
+        <deepLink
+            android:id="@+id/deepLink"
+            app:uri="orderflow://order/{orderId}" />
+        <action
+            android:id="@+id/action_orderDetailsFragment_to_updateOrderStatusFragment"
+            app:destination="@id/updateOrderStatusFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/updateOrderStatusFragment"
+        android:name="com.sp.orderflow.fragment.UpdateOrderStatusFragment"
+        android:label="Update Status"
+        tools:layout="@layout/fragment_update_order_status" />
+
+    <fragment
+        android:id="@+id/supportFragment"
+        android:name="com.sp.orderflow.fragment.SupportFragment"
+        android:label="Support"
+        tools:layout="@layout/fragment_support" />
+</navigation>
